@@ -4,6 +4,10 @@
 **Version:** 0.36.0 *(league pages read the Events tab by division; Rolling for undated rows; typed text allowed)*
 **Prompt version:** 2.0.0
 
+## v0.50.4 · 2026-11-29 — Dec 27 tournament added to the pop-up
+- The Events sheet gained a Dec 27 "5'11.999 ft and Under 4s" row (sheet last edited by Zhu 2026-11-25 20:14 MT, after v0.50.0). The pop-up is hand-built, not sheet-driven, so new sheet tournaments must be copied into `#anv` and the SportsEvent JSON-LD by hand.
+- Correction to the 2026-11-30 handoff: `index.html` is LF in the working copy, not CRLF (other pages are CRLF). Edit scripts must detect the file's own line ending.
+
 ## v0.49.1 · 2026-11-21 — $150 both-days rate is Colorado Boom members only
 - Owner clarified: any-club players are welcome, but the $150/mo both-days rate is for Colorado Boom club members only. Updated dlist, recap, club card, two FAQs (+ JSON-LD) and llms.txt.
 

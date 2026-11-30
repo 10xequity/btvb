@@ -101,6 +101,11 @@ Local images in `/assets/img/` (**76 files**, ~20 MB total — well under GitHub
 Partner logos in `/assets/img/partners/`. There is no external image CDN dependency;
 all photos are committed to the repo.
 
+## What's new in v0.50.4 (2026-11-29)
+
+- **Pop-up:** added the Sun, Dec 27 "5'11.999 ft and Under 4s" tournament (9 AM-5 PM, form `forms.gle/mPuN1uRLEDTdSzm89`). Zhu added it to the Events sheet on Nov 25, after the v0.50.0 pop-up was built. Same event added to the home page's SportsEvent JSON-LD.
+- Not recorded here before: v0.50.2 removed an internal placeholder note from tournaments.html; v0.50.3 pointed the Match Point Social Indoor league button at the Season 2 form and added a Free Agent button.
+
 ## What's new in v0.50.1 (2026-11-25)
 
 - **Youth ages:** training, drop-in FAQ, chat and llms.txt now say ages 6–16, trained in two age groups (roughly 6–11 and 12–16) and then by level. The old per-program ages (6–9, 8–16, 14+, and 9–16 on drop-in) are gone.
