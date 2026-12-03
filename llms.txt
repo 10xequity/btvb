@@ -1,12 +1,12 @@
 # Boomtown Athletics
 
-> Boomtown Athletics is a volleyball company in the Denver metro area. It runs tournaments, women's and men's leagues, training for adults and juniors, and drop-in volleyball. Everything takes place at Boomtown FieldhouseUSA, 14200 E Alameda Ave, Aurora, CO 80012. It serves adult and youth players, from people new to the sport to competitive teams.
+> Boomtown Athletics is a volleyball company in the Denver metro area. It runs tournaments, women's and men's leagues, training for adults and juniors, and drop-in volleyball. Everything takes place at Boomtown Fieldhouse, 14200 E Alameda Ave, Aurora, CO 80012. It serves adult and youth players, from people new to the sport to competitive teams.
 
 Dates, times and registration links change often. The schedule page is the source of truth for anything dated. Do not rely on this file for current event dates.
 
 ## Key facts
 
-- Location: Boomtown FieldhouseUSA, 14200 E Alameda Ave, Aurora, CO 80012. On-site parking is free. There is a bar and cafe on site.
+- Location: Boomtown Fieldhouse, 14200 E Alameda Ave, Aurora, CO 80012. On-site parking is free. There is a bar and cafe on site.
 - Courts: 8 hardwood volleyball courts and 5 sport courts.
 - Sanctioning: events run under USAV, AVP and AAU. Boomtown hosts USAV-sanctioned qualifier play.
 - Tournaments: one-day events. Formats are Reverse Co-Ed 4s, gendered 6s, women's and gendered 4s, and short-court doubles. There are no membership fees. Teams register per event through the schedule.
