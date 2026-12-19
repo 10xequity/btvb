@@ -280,6 +280,8 @@ p{margin:0 0 1em;color:#fff}.w{color:#fff}
    group fits on screen without scrolling. Tabs are a real ARIA tablist (arrow keys move between them). */
 .antxt .andesc{display:none}
 .anitem.feat .antxt .andesc{display:block}
+.anitem[hidden],.angrp[hidden]{display:none}/* v0.50.9: expired items stayed visible because .anitem display:flex beat the hidden attribute */
+.anitem.full .antxt .andesc{display:block;margin-bottom:2px}/* v0.50.9: full groups show their "email about openings" line */
 .ansoon{flex:0 0 auto;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap}
 .anpanel:focus{outline:none}
 .antabs{display:none}
@@ -493,7 +495,7 @@ document.querySelectorAll('.cine, #partners .ptier, #about, .card').forEach(func
   <button class="anx" id="anx" type="button" aria-label="Close announcement">&#10005;</button>
   <p class="ey">Registration&nbsp;open</p>
   <h2 id="antitle">Tournaments &amp; League&nbsp;Registration</h2>
-  <p class="ansub" id="ansub">Tournaments through March and Queens Club Tuesday registration. All at Boomtown Fieldhouse unless&nbsp;noted.</p>
+  <p class="ansub" id="ansub">Tournaments through March, plus Queens Club Tuesday and Kings Club Wednesday registration. All at Boomtown Fieldhouse unless&nbsp;noted.</p>
   <div class="annext" id="annext" hidden></div>
   <div class="antabs" role="tablist" aria-label="What&rsquo;s open"><button class="antab" role="tab" type="button" id="ant-tr" aria-controls="anp-tr" aria-selected="true">Tournaments <span class="ancount"></span></button><button class="antab" role="tab" type="button" id="ant-lg" aria-controls="anp-lg" aria-selected="false" tabindex="-1">Leagues <span class="ancount"></span></button></div>
   <div class="anpanels">
@@ -507,12 +509,28 @@ document.querySelectorAll('.cine, #partners .ptier, #about, .card').forEach(func
     </div>
     <a class="ancta" href="https://forms.gle/29TY2mozJvLocvus7" target="_blank" rel="noopener"><span class="anctal">Register</span></a>
    </div>
-   <div class="anitem" data-until="2027-05-02">
+   <div class="anitem full" data-until="2027-05-02">
     <div class="antxt">
      <b>Queens Club Sunday &middot; A/BB/B</b>
      <span class="andesc">Invitation only, full. Email <a href="mailto:admin@boomtownathletics.com" style="color:inherit;text-decoration:underline">admin@boomtownathletics.com</a> about&nbsp;openings.</span>
      <span class="anmeta">Sundays &middot; 7 PM</span>
     </div>
+   </div>
+   <div class="anitem full" data-until="2027-02-24">
+    <div class="antxt">
+     <b>Queens Club Wednesday &middot; AA</b>
+     <span class="andesc">Full. Email <a href="mailto:admin@boomtownathletics.com" style="color:inherit;text-decoration:underline">admin@boomtownathletics.com</a> about&nbsp;openings.</span>
+     <span class="anmeta">Wednesdays &middot; 7:15&ndash;9:30 PM</span>
+    </div>
+   </div>
+   <p class="angrp">Men&rsquo;s 4s &middot; Kings&nbsp;Club</p>
+   <div class="anitem" data-until="2027-02-24">
+    <div class="antxt">
+     <b>Kings Club Wednesday &middot; A/AA</b>
+     <span class="andesc">Season starts Jan&nbsp;6. Registration is&nbsp;open.</span>
+     <span class="anmeta">Wednesdays &middot; 7:15&ndash;9:30 PM</span>
+    </div>
+    <a class="ancta" href="https://forms.gle/maKr7AXEYsAwCFVq7" target="_blank" rel="noopener"><span class="anctal">Register</span></a>
    </div>
   </section>
   <section class="anpanel" id="anp-tr" role="tabpanel" aria-labelledby="ant-tr" tabindex="-1">
@@ -604,11 +622,7 @@ document.querySelectorAll('.cine, #partners .ptier, #about, .card').forEach(func
 (function(){
   var veil=document.getElementById("anv");
   if(!veil)return;
-  /* Once per day: the stored value is the local calendar date it was last shown.
-     Local parts, not toISOString(), which is UTC and would flip the day at 6 PM Denver. */
-  var KEY="bt_announce_2026_dec";
-  function stamp(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
-  try{if(localStorage.getItem(KEY)===stamp())return;}catch(e){}
+  /* v0.50.9 (owner, 2026-12-19): shows on EVERY page load, nothing stored. Opens once per load only, never on scroll or click. */
 
   /* Hide anything already past. Dates are built from parts so they stay local-midnight —
      new Date("2026-08-19") would parse as UTC and roll back a day in Denver. */
@@ -683,7 +697,6 @@ document.querySelectorAll('.cine, #partners .ptier, #about, .card').forEach(func
     veil.hidden=false;
     void veil.offsetWidth;
     veil.classList.add("open");
-    try{localStorage.setItem(KEY,stamp());}catch(e){}
     setTimeout(function(){closeBtn.focus();},60);
     document.addEventListener("keydown",onKey);
   }
